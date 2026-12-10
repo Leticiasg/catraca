@@ -1,0 +1,19 @@
+{
+  "name": "catraca",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "start": "node src/main.ts",
+    "check": "tsc -p . && node --test \"tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "fastify": "5.12.8",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
+    "typescript": "7.0.2"
+  }
+}

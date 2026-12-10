@@ -1,0 +1,10 @@
+# Usado só pelos gates: roda a checagem num projeto Docker separado, com banco descartável.
+services:
+  gates:
+    build: .
+    command: ["npm", "run", "check"]
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+    depends_on:
+      db:
+        condition: service_healthy
