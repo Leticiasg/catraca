@@ -1,7 +1,8 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import type pg from 'pg';
-import { availableSeats } from './sales.ts';
+import { EMAIL } from './auth.ts';
+import { availableSeats, purchase, type TicketStatus } from './sales.ts';
 
 const digest = (s: string) => createHash('sha256').update(s).digest();
 
@@ -39,5 +40,27 @@ export async function partnerApi(app: FastifyInstance, opts: { pool: pg.Pool }) 
         availableSeats: await availableSeats(pool, e.id),
       })),
     );
+  });
+
+  app.post<{ Params: { eventId: string } }>('/events/:eventId/purchases', async (req, reply) => {
+    const body = req.body as { buyerEmail?: unknown; cardNumber?: unknown } | null;
+    const buyerEmail = body?.buyerEmail;
+    const cardNumber = body?.cardNumber;
+    if (typeof buyerEmail !== 'string' || !EMAIL.test(buyerEmail) || typeof cardNumber !== 'string' || !/^\d{16}$/.test(cardNumber))
+      return reply.code(422).send({ error: 'invalid_request' });
+    const result = await purchase(pool, { eventId: req.params.eventId, buyerEmail, buyerUserId: null, cardNumber });
+    if (result.ok) return reply.code(202).send({ ticketId: result.ticket.id, code: result.ticket.code, status: result.ticket.status });
+    if (result.error === 'sold_out') return reply.code(409).send({ error: 'sold_out' });
+    return reply.code(404).send({ error: 'event_not_available' });
+  });
+
+  app.get<{ Params: { ticketId: string } }>('/tickets/:ticketId', async (req, reply) => {
+    const { rows } = await pool.query<{ id: string; code: string; event_id: string; status: TicketStatus; checked_in: boolean }>(
+      'SELECT id, code, event_id, status, checked_in_at IS NOT NULL AS checked_in FROM tickets WHERE id = $1',
+      [req.params.ticketId],
+    );
+    const t = rows[0];
+    if (!t) return reply.code(404).send({ error: 'ticket_not_found' });
+    return { ticketId: t.id, code: t.code, eventId: t.event_id, status: t.status, checkedIn: t.checked_in };
   });
 }
