@@ -1,0 +1,17 @@
+{
+  "projeto": "catraca",
+  "legenda": {
+    "pending": "ainda não começou",
+    "in_progress": "implementação em andamento",
+    "implemented": "implementada e com gates passando; aguardando avaliação",
+    "done": "relatório mais recente aprovou todos os itens do contrato"
+  },
+  "features": [
+    { "id": "F01", "nome": "Contas e acesso", "wave": 1, "pasta": "docs/features/F01-contas-e-acesso", "status": "pending", "relatorioMaisRecente": null },
+    { "id": "F02", "nome": "Eventos do organizador", "wave": 2, "pasta": "docs/features/F02-eventos-do-organizador", "status": "pending", "relatorioMaisRecente": null },
+    { "id": "F03", "nome": "Vendas na vitrine", "wave": 3, "pasta": "docs/features/F03-vendas-na-vitrine", "status": "pending", "relatorioMaisRecente": null },
+    { "id": "F04", "nome": "API de parceiros", "wave": 4, "pasta": "docs/features/F04-api-de-parceiros", "status": "pending", "relatorioMaisRecente": null },
+    { "id": "F05", "nome": "Check-in", "wave": 4, "pasta": "docs/features/F05-check-in", "status": "pending", "relatorioMaisRecente": null },
+    { "id": "F06", "nome": "Painel", "wave": 5, "pasta": "docs/features/F06-painel", "status": "pending", "relatorioMaisRecente": null }
+  ]
+}
