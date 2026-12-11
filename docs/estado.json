@@ -52,8 +52,8 @@
       "nome": "Painel",
       "wave": 5,
       "pasta": "docs/features/F06-painel",
-      "status": "implemented",
-      "relatorioMaisRecente": null
+      "status": "done",
+      "relatorioMaisRecente": "docs/features/F06-painel/eval-report-2026-12-11-1742.md"
     }
   ]
 }
