@@ -28,8 +28,8 @@
       "nome": "Vendas na vitrine",
       "wave": 3,
       "pasta": "docs/features/F03-vendas-na-vitrine",
-      "status": "implemented",
-      "relatorioMaisRecente": null
+      "status": "done",
+      "relatorioMaisRecente": "docs/features/F03-vendas-na-vitrine/eval-report-2026-12-11-1617.md"
     },
     {
       "id": "F04",
