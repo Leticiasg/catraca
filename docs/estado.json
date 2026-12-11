@@ -20,8 +20,8 @@
       "nome": "Eventos do organizador",
       "wave": 2,
       "pasta": "docs/features/F02-eventos-do-organizador",
-      "status": "implemented",
-      "relatorioMaisRecente": null
+      "status": "done",
+      "relatorioMaisRecente": "docs/features/F02-eventos-do-organizador/eval-report-2026-12-11-1601.md"
     },
     {
       "id": "F03",
