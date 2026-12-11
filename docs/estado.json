@@ -52,7 +52,7 @@
       "nome": "Painel",
       "wave": 5,
       "pasta": "docs/features/F06-painel",
-      "status": "pending",
+      "status": "implemented",
       "relatorioMaisRecente": null
     }
   ]
