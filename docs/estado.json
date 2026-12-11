@@ -36,8 +36,8 @@
       "nome": "API de parceiros",
       "wave": 4,
       "pasta": "docs/features/F04-api-de-parceiros",
-      "status": "pending",
-      "relatorioMaisRecente": null
+      "status": "done",
+      "relatorioMaisRecente": "docs/features/F04-api-de-parceiros/eval-report-2026-12-11-1729.md"
     },
     {
       "id": "F05",

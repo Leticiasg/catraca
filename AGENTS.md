@@ -34,6 +34,10 @@ Senha de todas: `catraca123`.
 
 A seed roda a cada subida e é idempotente.
 
+## API de parceiros (teste local)
+
+Rotas em `/api/partner` (contrato na seção 4.1 do PRD). Toda requisição leva o cabeçalho `X-Api-Key: catraca-parceiro-teste`, valor da variável `PARTNER_API_KEY` no `compose.yaml`.
+
 ## Stack
 
 Node.js 26 (TypeScript executado direto, sem build), Fastify, PostgreSQL 18 via `pg`, testes com `node:test`.

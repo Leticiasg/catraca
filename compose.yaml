@@ -17,6 +17,7 @@ services:
     environment:
       DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
       PORT: "3000"
+      PARTNER_API_KEY: catraca-parceiro-teste
       TZ: America/Sao_Paulo
     ports:
       - "${PORT:-3000}:3000"

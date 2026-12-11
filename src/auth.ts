@@ -13,7 +13,7 @@ declare module 'fastify' {
 }
 
 const COOKIE = 'catraca_session';
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 type Form = Record<string, string | undefined>;
 
 // Precisa rodar depois do plugin de cookie: buildApp registra o cookie com await antes de chamar esta função.
