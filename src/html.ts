@@ -29,3 +29,7 @@ export function layout(title: string, body: string, user: User | null): string {
 export function notFound(reply: FastifyReply, user: User | null) {
   return reply.code(404).type('text/html').send(layout('Página não encontrada', '<h1>Página não encontrada</h1>', user));
 }
+
+export function formatMoney(cents: number): string {
+  return `R$ ${(cents / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}

@@ -6,6 +6,7 @@ services:
     environment:
       DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
       NODE_ENV: test
+      TZ: America/Sao_Paulo
     depends_on:
       db:
         condition: service_healthy

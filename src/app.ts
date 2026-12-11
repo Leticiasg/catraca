@@ -3,6 +3,7 @@ import formbody from '@fastify/formbody';
 import Fastify from 'fastify';
 import type pg from 'pg';
 import { registerAuth } from './auth.ts';
+import { registerEvents } from './events.ts';
 import { layout } from './html.ts';
 
 export async function buildApp(pool: pg.Pool) {
@@ -19,10 +20,7 @@ export async function buildApp(pool: pg.Pool) {
   // Página inicial mínima; vira a vitrine na F03.
   app.get('/', async (req, reply) => reply.type('text/html').send(layout('Início', '<h1>Catraca</h1>', req.user)));
 
-  // Placeholder da área de organizador; substituído pela lista de eventos na F02.
-  app.get('/organizador/eventos', async (req, reply) =>
-    reply.type('text/html').send(layout('Meus eventos', '<h1>Meus eventos</h1>', req.user)),
-  );
+  registerEvents(app, pool);
 
   return app;
 }
