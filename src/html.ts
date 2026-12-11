@@ -13,7 +13,7 @@ export function esc(value: unknown): string {
 export function layout(title: string, body: string, user: User | null): string {
   const nav = user
     ? `<span>${esc(user.name)}</span>
-       ${user.role === 'organizer' ? '<a href="/organizador/eventos">Meus eventos</a>' : ''}
+       ${user.role === 'organizer' ? '<a href="/organizador/eventos">Meus eventos</a>' : '<a href="/meus-ingressos">Meus ingressos</a>'}
        <form method="post" action="/sair" style="display:inline"><button>Sair</button></form>`
     : '<a href="/entrar">Entrar</a> <a href="/cadastro">Criar conta</a>';
   return `<!doctype html>

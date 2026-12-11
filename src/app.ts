@@ -4,7 +4,7 @@ import Fastify from 'fastify';
 import type pg from 'pg';
 import { registerAuth } from './auth.ts';
 import { registerEvents } from './events.ts';
-import { layout } from './html.ts';
+import { registerSales } from './sales.ts';
 
 export async function buildApp(pool: pg.Pool) {
   const app = Fastify({ logger: process.env.NODE_ENV !== 'test' });
@@ -17,10 +17,8 @@ export async function buildApp(pool: pg.Pool) {
     return { status: 'ok' };
   });
 
-  // Página inicial mínima; vira a vitrine na F03.
-  app.get('/', async (req, reply) => reply.type('text/html').send(layout('Início', '<h1>Catraca</h1>', req.user)));
-
   registerEvents(app, pool);
+  registerSales(app, pool);
 
   return app;
 }

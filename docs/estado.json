@@ -28,7 +28,7 @@
       "nome": "Vendas na vitrine",
       "wave": 3,
       "pasta": "docs/features/F03-vendas-na-vitrine",
-      "status": "pending",
+      "status": "implemented",
       "relatorioMaisRecente": null
     },
     {

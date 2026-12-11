@@ -20,6 +20,7 @@ Pré-requisitos no host: Docker (com Compose), Git e Node.js LTS. Todo o resto r
 - Produto em `http://localhost:3000` (ou na porta de `PORT`, ex.: `PORT=3001 ./scripts/up.sh`).
 - Os gates usam um projeto Docker separado, com banco descartável: não mexem no ambiente que está no ar.
 - Não suba servidores nem bancos por fora desses scripts.
+- Gateway simulado: sem variável, vale a tabela do PRD (2 a 4,5 s e 30 a 40 s). `GATEWAY_DELAY_FACTOR` multiplica esses tempos e só é usado pelos testes; não defina no `compose.yaml`.
 
 ## Contas da seed (teste local)
 
