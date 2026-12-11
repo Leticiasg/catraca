@@ -5,6 +5,7 @@ import type pg from 'pg';
 import { registerAuth } from './auth.ts';
 import { registerCheckin } from './checkin.ts';
 import { registerEvents } from './events.ts';
+import { partnerApi } from './partner-api.ts';
 import { registerSales } from './sales.ts';
 
 export async function buildApp(pool: pg.Pool) {
@@ -21,6 +22,7 @@ export async function buildApp(pool: pg.Pool) {
   const { managePage } = registerEvents(app, pool);
   registerSales(app, pool);
   registerCheckin(app, pool, managePage);
+  await app.register(partnerApi, { prefix: '/api/partner', pool });
 
   return app;
 }
