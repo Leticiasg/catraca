@@ -12,8 +12,8 @@
       "nome": "Contas e acesso",
       "wave": 1,
       "pasta": "docs/features/F01-contas-e-acesso",
-      "status": "implemented",
-      "relatorioMaisRecente": null
+      "status": "done",
+      "relatorioMaisRecente": "docs/features/F01-contas-e-acesso/eval-report-2026-12-11-1555.md"
     },
     {
       "id": "F02",
