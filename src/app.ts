@@ -3,6 +3,7 @@ import formbody from '@fastify/formbody';
 import Fastify from 'fastify';
 import type pg from 'pg';
 import { registerAuth } from './auth.ts';
+import { registerCheckin } from './checkin.ts';
 import { registerEvents } from './events.ts';
 import { registerSales } from './sales.ts';
 
@@ -17,8 +18,9 @@ export async function buildApp(pool: pg.Pool) {
     return { status: 'ok' };
   });
 
-  registerEvents(app, pool);
+  const { managePage } = registerEvents(app, pool);
   registerSales(app, pool);
+  registerCheckin(app, pool, managePage);
 
   return app;
 }

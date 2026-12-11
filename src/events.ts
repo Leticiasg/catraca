@@ -190,4 +190,6 @@ export function registerEvents(app: FastifyInstance, pool: pg.Pool) {
     if (!result.ok) return managePage(req, reply, result.event, 'Só evento publicado pode ser cancelado', 409);
     return reply.redirect(`/organizador/eventos/${result.event.id}`, 303);
   });
+
+  return { managePage };
 }
