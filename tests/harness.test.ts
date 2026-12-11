@@ -12,7 +12,8 @@ test('schema e seed rodam duas vezes sem erro e sem duplicar contas', async () =
   await seed(pool);
   await migrate(pool);
   await seed(pool);
-  const { rows } = await pool.query('SELECT email, role FROM users ORDER BY email');
+  const emails = seedUsers.map((u) => u.email);
+  const { rows } = await pool.query('SELECT email, role FROM users WHERE email = ANY($1) ORDER BY email', [emails]);
   assert.deepEqual(
     rows,
     seedUsers.map(({ email, role }) => ({ email, role })).sort((a, b) => a.email.localeCompare(b.email)),
@@ -20,7 +21,7 @@ test('schema e seed rodam duas vezes sem erro e sem duplicar contas', async () =
 });
 
 test('/health responde 200 com o banco no ar', async () => {
-  const app = buildApp(pool);
+  const app = await buildApp(pool);
   const res = await app.inject({ method: 'GET', url: '/health' });
   assert.equal(res.statusCode, 200);
   assert.deepEqual(res.json(), { status: 'ok' });

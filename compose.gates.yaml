@@ -5,6 +5,7 @@ services:
     command: ["npm", "run", "check"]
     environment:
       DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      NODE_ENV: test
     depends_on:
       db:
         condition: service_healthy
